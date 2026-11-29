@@ -12,17 +12,24 @@ export class ViewLinkHandler {
   }
 
   public registerEvents(contentEl: HTMLElement, hoverParent: HoverParent): void {
+    // 1. Klikk på lenker inne i hovedgrafen (portalen håndterer sine egne klikk via DrawerExpandManager)
     contentEl.on('click', `.${RV.A}`, (event: MouseEvent, target: HTMLElement) => {
       event.preventDefault();
       const path: string | null = target.getAttribute("data-href");
       if (path !== null) void this.view.handleLinkClick(path);
     });
 
-    contentEl.on('mouseover', `.${RV.A}`, (event: MouseEvent, target: HTMLElement) => {
+    // 2. Lytt på document slik at hover + Cmd-preview virker BÅDE i contentEl og i .rv-drawer-portal!
+    this.view.registerDomEvent(document, 'mouseover', (event: MouseEvent) => {
+      const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(`.${RV.A}`) : null;
+      if (!target) return;
+
+      // Sjekk at lenken tilhører vår graf (enten i contentEl eller i vår utvidede portal)
+      if (!contentEl.contains(target) && !target.closest('.rv-drawer-portal')) return;
+
       this.lastMouseEvent = event;
       this.lastMouseTarget = target;
 
-      // Oppdater linjene umiddelbart når hover/tema/SCL endrer størrelse på noden
       this.view.areaManager?.requestRedraw();
 
       if (Platform.isMobile) {
@@ -41,16 +48,21 @@ export class ViewLinkHandler {
       }
     });
 
-    contentEl.on('mouseleave', `.${RV.A}`, (_event: MouseEvent, target: HTMLElement) => {
+    this.view.registerDomEvent(document, 'mouseout', (event: MouseEvent) => {
+      const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(`.${RV.A}`) : null;
+      if (!target) return;
+      if (!contentEl.contains(target) && !target.closest('.rv-drawer-portal')) return;
+
+      const related = event.relatedTarget instanceof HTMLElement ? event.relatedTarget.closest<HTMLElement>(`.${RV.A}`) : null;
+      if (related === target) return;
+
       target.classList.remove('is-hovered');
       this.lastMouseEvent = null;
       this.lastMouseTarget = null;
 
-      // Trekk linjene tilbake når noden krymper til normal størrelse
       this.view.areaManager?.requestRedraw();
     });
 
-    // Fanger opp slutten på CSS-animasjonen (scale 1.05 / tema-overgang) for 100 % presisjon
     this.view.registerDomEvent(contentEl, 'transitionend', (event: TransitionEvent) => {
       if (event.propertyName === 'transform' || event.propertyName === 'border-width' || event.propertyName === 'padding') {
         this.view.areaManager?.requestRedraw();
@@ -70,8 +82,7 @@ export class ViewLinkHandler {
 
     this.view.registerDomEvent(window, 'keyup', (event: KeyboardEvent) => {
       if (event.key === "Meta" || event.key === "Control") {
-        // Rettet: La til punktum foran ${RV.A} slik at CSS-selektoren matcher klassen
-        const elements: NodeListOf<HTMLElement> = contentEl.querySelectorAll(`.${RV.A}.is-hovered`);
+        const elements: NodeListOf<HTMLElement> = document.querySelectorAll(`.rv-container .${RV.A}.is-hovered`);
         elements.forEach((el: HTMLElement) => el.classList.remove("is-hovered"));
       }
     });

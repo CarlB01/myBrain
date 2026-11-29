@@ -52,8 +52,8 @@ export class AreaManager {
       this.reflowArea(this.upper, "upper");
       this.reflowArea(this.left, "left");
       this.reflowArea(this.lower, "lower");
-      this.drawerExpandManager.syncAfterReflow();
       this.reflowArea(this.right, "right");
+      this.drawerExpandManager.syncAfterReflow();
       this.requestRedraw();
     });
 
@@ -63,7 +63,7 @@ export class AreaManager {
       this.containerEl,
       () => this.requestRedraw(),
       (path: string) => {
-        const link = this.lower?.querySelector<HTMLElement>(`.${RV.A}[data-href="${CSS.escape(path)}"]`);
+        const link = this.containerEl.querySelector<HTMLElement>(`.${RV.A}[data-href="${CSS.escape(path)}"]`);
         link?.click();
       },
       (btn: HTMLElement) => {
