@@ -176,7 +176,6 @@ export class DrawerExpandManager {
     const placeholder = createDiv({ cls: `rv-area ${areaName} rv-area-placeholder` });
     placeholder.style.width = `${rect.width}px`;
     placeholder.style.height = `${rect.height}px`;
-    placeholder.style.visibility = "hidden";
 
     this.originalParent = parent;
     this.originalNextSibling = areaEl.nextSibling;
@@ -246,7 +245,6 @@ export class DrawerExpandManager {
       }
     }, true);
 
-    areaEl.style.height = "auto";
     areaEl.style.maxHeight = `${maxAvailableH}px`;
     areaEl.style.minWidth = `${rect.width}px`;
     areaEl.addClass(RV.DRAWER_EXPANDED);
