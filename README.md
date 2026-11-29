@@ -7,14 +7,17 @@
 
 # 🧠 myBrain for Obsidian
 
-Don't know yet if this is a good or bad idea, but I think sooner rather than later, it is better to re-brand this project and give it a somewhat obsidian-like name, like 'related-view' is all I can think of. 
+I have decided to re-name this project and give it a somewhat more obsidian-like name. 
+A neutral name for the future.
+like 'related-view' is all I can think of. 
 
 Since the add-on id "my brain" would otherwise stick around forever, there is no escaping this original name by just simply renaming the title. 
 
 A new fork of the project has therefore been created: 
-✨ [related-view: https://github.com/CarlB01/related-view ](https://github.com/CarlB01/related-view)
+✨ [related-view: https://github.com/CarlB01/related-view](https://github.com/CarlB01/related-view)
 
-I am really sorry for any inconvenience this might lead to. 
+Please take the time to install related-view instead. (still working on updating obsidian pages).
+I am really sorry for the inconvenience. 
 
 I will provide an option for migrating the settings, if both myBrain and related-view are installed at the same time.
 For the tech savvy, copy and paste the data.json from your old installation of myBrain (under the hidden .obsidian/plugins/mybrain/ vault folder). 
